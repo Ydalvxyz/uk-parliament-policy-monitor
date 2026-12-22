@@ -1,0 +1,139 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": true,
+    "required": [
+      "recordId",
+      "source",
+      "jurisdiction",
+      "documentType",
+      "externalId",
+      "title",
+      "sourceUrl",
+      "contentHash",
+      "scrapedAt"
+    ],
+    "properties": {
+      "recordId": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string"
+      },
+      "jurisdiction": {
+        "type": "string"
+      },
+      "documentType": {
+        "type": "string"
+      },
+      "externalId": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "summary": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "house": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "departmentOrSponsor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "stageOrStatus": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "isAct": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "publishedAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "nextSittingDate": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "sourceUrl": {
+        "type": "string"
+      },
+      "contentHash": {
+        "type": "string"
+      },
+      "scrapedAt": {
+        "type": "string"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "UK Parliament Policy Feed",
+      "transformation": {
+        "fields": [
+          "documentType",
+          "title",
+          "house",
+          "departmentOrSponsor",
+          "stageOrStatus",
+          "publishedAt",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "documentType": {
+            "label": "Type",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "house": {
+            "label": "House",
+            "format": "text"
+          },
+          "departmentOrSponsor": {
+            "label": "Department / Role",
+            "format": "text"
+          },
+          "stageOrStatus": {
+            "label": "Stage / UIN",
+            "format": "text"
+          },
+          "publishedAt": {
+            "label": "Updated / Made",
+            "format": "date"
+          },
+          "sourceUrl": {
+            "label": "Source",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}
