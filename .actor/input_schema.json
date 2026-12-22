@@ -13,15 +13,7 @@
       ],
       "editor": "select",
       "items": {
-        "type": "string",
-        "enum": [
-          "uk-parliament-bills",
-          "uk-ministerial-statements"
-        ],
-        "enumTitles": [
-          "UK Parliament Bills (Commons & Lords Legislation)",
-          "UK Ministerial Written Statements (Policy Announcements)"
-        ]
+        "type": "string"
       }
     },
     "keywords": {
@@ -29,10 +21,7 @@
       "type": "array",
       "description": "Optional keywords to filter bills and statements by title, department, stage, or text (e.g. 'AI', 'finance', 'energy', 'tax').",
       "default": [],
-      "editor": "stringList",
-      "items": {
-        "type": "string"
-      }
+      "editor": "stringList"
     },
     "sinceDate": {
       "title": "Updated/Published Since (YYYY-MM-DD)",
@@ -47,7 +36,8 @@
       "description": "Maximum total policy records to emit across all selected sources.",
       "default": 60,
       "minimum": 1,
-      "maximum": 500
+      "maximum": 500,
+      "editor": "number"
     },
     "maxItemsPerSource": {
       "title": "Max Records Per Source",
@@ -55,7 +45,8 @@
       "description": "Maximum records to emit from each selected source.",
       "default": 30,
       "minimum": 1,
-      "maximum": 250
+      "maximum": 250,
+      "editor": "number"
     }
   }
 }
